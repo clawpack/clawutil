@@ -85,10 +85,7 @@ LFLAGS ?= $(FFLAGS)
 PPFLAGS ?=
 
 # NetCDF flags - General convenience for figuring out configuration for NetCDF.
-# These are not included in ALL_FFLAGS or ALL_LFLAGS by default.  Examples that
-# need NetCDF support should explicitly opt in, e.g.
-#     FFLAGS += -DNETCDF $(NETCDF_FFLAGS)
-#     LFLAGS += $(NETCDF_LFLAGS)
+# When available, these are included in ALL_FFLAGS or ALL_LFLAGS by default. 
 # The variables below are populated by trying, in order:
 #   1. nf-config   (preferred for NetCDF Fortran)
 #   2. pkg-config  (netcdf-fortran)
@@ -138,6 +135,13 @@ endif
 ALL_INCLUDE ?=
 ALL_FFLAGS ?=
 ALL_LFLAGS ?=
+
+# Always compile with netCDF if available, so it's easy to switch between
+# examples that do or don't require it, without recompiling everything:
+ifeq ($(HAVE_NETCDF), yes)
+    FFLAGS += -DNETCDF $(NETCDF_FFLAGS) 
+	LFLAGS += $(FFLAGS) $(NETCDF_LFLAGS)
+endif
 
 # Add includes, the module search paths and library search paths are appended
 # at the end of the ALL_INCLUDE variable so that INCLUDE can override any of
@@ -406,6 +410,8 @@ check:
 	@echo FC = $(FC)
 	@echo FFLAGS = $(FFLAGS)
 	@echo LFLAGS = $(LFLAGS)
+	@echo ALL_FFLAGS = $(ALL_FFLAGS)
+	@echo ALL_LFLAGS = $(ALL_LFLAGS)
 	@echo NETCDF_FFLAGS = $(NETCDF_FFLAGS)
 	@echo NETCDF_LFLAGS = $(NETCDF_LFLAGS)
 	@echo HAVE_NETCDF = $(HAVE_NETCDF)
