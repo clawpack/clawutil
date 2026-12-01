@@ -140,7 +140,7 @@ ALL_LFLAGS ?=
 # examples that do or don't require it, without recompiling everything:
 ifeq ($(HAVE_NETCDF), yes)
     FFLAGS += -DNETCDF $(NETCDF_FFLAGS) 
-	LFLAGS += $(FFLAGS) $(NETCDF_LFLAGS)
+    LFLAGS += $(FFLAGS) $(NETCDF_LFLAGS)
 endif
 
 # Add includes, the module search paths and library search paths are appended
