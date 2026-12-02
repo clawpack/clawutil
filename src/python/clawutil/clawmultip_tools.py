@@ -94,7 +94,6 @@ def run_one_case_clawpack(case):
     from multiprocessing import current_process
     from clawpack.clawutil.runclaw import runclaw
     from clawpack.clawutil import multip_tools
-    from clawpack.visclaw.plotclaw import plotclaw
 
     p = current_process()
 
@@ -216,6 +215,8 @@ def run_one_case_clawpack(case):
                 xclawout=outfile, xclawerr=outfile)
 
     if make_plots:
+
+        from clawpack.visclaw.plotclaw import plotclaw
 
         # initialize plotdata using specified setplot file:
         spec = importlib.util.spec_from_file_location('setplot',setplot_file)

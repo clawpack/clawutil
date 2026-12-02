@@ -297,9 +297,9 @@ for infilename in infiles:
     
         ofile.write("""
             <!-- Warning message if script doesn't work:  -->
-            $\phantom{******** If you see this on the webpage then the 
+            $\\phantom{******** If you see this on the webpage then the 
                                browser could not locate *********}$<br>
-            $\phantom{******** the jsMath file load.js *********}$<p>
+            $\\phantom{******** the jsMath file load.js *********}$<p>
             \n""")
         
         # define any latex macros that you want to use in jsMath: 
